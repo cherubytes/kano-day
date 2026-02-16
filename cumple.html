@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego Tartaglia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="fondo">
+  <div class="tarjeta" id="tarjeta">
+    <h2 class="titulo">¡Encuéntrame 24 veces!</h2>
+
+    <div class="area" id="area"></div>
+
+    <div class="final oculto" id="final">
+      <h1>
+        <span class="brillo-inicio">✨</span>
+        FELIZ<br>
+        CUMPLEAÑOS<br>
+        <span class="kano">KANO</span>
+      </h1>
+
+      <div class="img-container">
+        <img 
+          src="https://preview.redd.it/ugorcipy9tr91.png?auto=webp&s=2b71798914647d0178ced6a81f0c06a8a4720e03" 
+          alt="Tartaglia cumpleaños"
+          style="width: 180px;"
+        >
+        <span class="brillo-fin">✨</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const imagenes = [
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia-1/sticker_3.png?25c1262ff522656ecc43af0c4305de0c",
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia/sticker_1.png?63f38aa32810ad625de16d69d0d27e5c",
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia/sticker_2.png?63f38aa32810ad625de16d69d0d27e5c",
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia/sticker_5.png?63f38aa32810ad625de16d69d0d27e5c",
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia/sticker_8.png?63f38aa32810ad625de16d69d0d27e5c",
+  "https://s3.getstickerpack.com/storage/uploads/sticker-pack/genshin-tartaglia/sticker_11.png?63f38aa32810ad625de16d69d0d27e5c"
+];
+
+const total = 24;
+let contador = 0;
+
+const area = document.getElementById("area");
+const final = document.getElementById("final");
+const tarjeta = document.getElementById("tarjeta");
+const titulo = document.querySelector(".titulo");
+
+function crearTartaglia() {
+  if (contador >= total) {
+    final.classList.remove("oculto");
+    final.style.display = "flex";
+    area.style.display = "none";
+    titulo.style.display = "none";
+    return;
+  }
+
+  const btn = document.createElement("button");
+  btn.className = "boton-chibi";
+
+  const img = document.createElement("img");
+  img.src = imagenes[Math.floor(Math.random() * imagenes.length)];
+  btn.appendChild(img);
+
+  btn.style.left = Math.random() * 75 + "%";
+  btn.style.top = Math.random() * 75 + "%";
+
+  btn.onclick = () => {
+    btn.remove();
+    contador++;
+    crearTartaglia();
+  };
+
+  area.appendChild(btn);
+}
+
+function crearBurbuja() {
+  const burbuja = document.createElement("div");
+  burbuja.className = "burbuja";
+
+  const size = Math.random() * 20 + 10;
+  burbuja.style.width = size + "px";
+  burbuja.style.height = size + "px";
+  burbuja.style.left = Math.random() * 100 + "%";
+  burbuja.style.animationDuration = Math.random() * 4 + 4 + "s";
+
+  tarjeta.appendChild(burbuja);
+
+  setTimeout(() => burbuja.remove(), 6000);
+}
+
+setInterval(crearBurbuja, 700);
+crearTartaglia();
+</script>
+
+</body>
+</html>
